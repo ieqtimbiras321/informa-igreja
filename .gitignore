@@ -1,0 +1,11 @@
+# ============================================================
+# Informa Igreja - .gitignore
+# ============================================================
+
+/vendor/
+/storage/rate_limit_*.json
+/logs/*.log
+/public/assets/uploads/*
+!/public/assets/uploads/.gitkeep
+.env
+*.sql.bak

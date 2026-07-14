@@ -1,0 +1,14 @@
+{
+    "name": "informa-igreja/sistema",
+    "description": "Sistema de comunicação digital para igrejas",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "require": {
+        "php": ">=8.2"
+    }
+}

@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Redireciona tudo para public/ (exceto arquivos e diretorios existentes)
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [QSA,L]
+
+# Se acessar a raiz sem barra final, redireciona
+RewriteCond %{REQUEST_URI} =/
+RewriteRule ^(.*)$ public/ [R=302,L]
