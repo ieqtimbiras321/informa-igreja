@@ -2,10 +2,77 @@
 # Informa Igreja - .gitignore
 # ============================================================
 
+# Dependências
 /vendor/
-/storage/rate_limit_*.json
+composer.lock
+
+# Configurações sensíveis
+.env
+.env.local
+.env.production
+config/database.php
+config/app_local.php
+
+# Backups
+*.sql.bak
+*.sql.gz
+database/backups/
+/backups/
+
+# Logs
 /logs/*.log
+/logs/*.log.*
+logs/
+*.log
+
+# Uploads de usuário
 /public/assets/uploads/*
 !/public/assets/uploads/.gitkeep
-.env
-*.sql.bak
+!/public/assets/uploads/.htaccess
+
+# Temporários
+/storage/rate_limit_*.json
+/storage/cache/
+/storage/sessions/
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.sublime-*
+*.code-workspace
+.project
+.settings/
+
+# Sistema
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.pid
+*.seed
+*.pid.lock
+
+# Node (se usado)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Testes
+/tests/coverage/
+.phpunit.result.cache
+
+# Composer
+composer.phar
+
+# WAMP/XAMPP
+/xampp/
+/wamp/
+
+# Arquivos de instalação temporários
+install.log
+install_errors.log
