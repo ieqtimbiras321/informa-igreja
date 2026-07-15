@@ -11,16 +11,35 @@
 
 ## Funcionalidades
 
+### Comunicação
 - **Avisos** - Publique avisos para a congregação
 - **Eventos** - Promova eventos da igreja
-- **Slides** - Crie apresentações automáticas para TVs
-- **Versículos** - Exiba versículos bíblicos diariamente
-- **Escalas** - Organize escalas de ministérios
 - **Notícias** - Publique notícias da igreja
+- **Anúncios** - Exiba anúncios na TV
+
+### Apresentação (Estilo Holyrics)
+- **Músicas** - Cadastro de letras com temas personalizados
+- **Bíblia** - Versículos em múltiplas versões
+- **Slides** - Apresentações com transições animadas
+- **Temas Visuais** - Cores, fontes, fundos (imagem/vídeo)
+- **Player de Áudio/Vídeo** - Reprodução integrada
+- **Apresentação ao Vivo** - Controle em tempo real
+- **Controle Remoto** - Controle via celular (PWA)
+- **Visão do Palco** - Monitor de retorno
+
+### Gestão
+- **Escalas** - Organize escalas de ministérios
+- **Mídias** - Biblioteca de arquivos
+- **Playlists** - Organize apresentações
+- **Histórico** - Registro de apresentações
+- **Relatórios** - Estatísticas de uso
+
+### Sistema
 - **TV Player** - Exiba conteúdo em tempo real
 - **Modo Kiosk** - Para TVs e monitores
 - **API REST** - Integrações externas
 - **Multi-tenant** - Várias igrejas no mesmo sistema
+- **Backup/Restore** - Proteção de dados
 
 ---
 
@@ -43,8 +62,12 @@
 
 ```bash
 # Clonar repositório
-git clone https://github.com/sua-org/informa-igreja.git
+git clone https://github.com/ieqtimbiras321/informa-igreja.git
 cd informa-igreja
+
+# Configurar ambiente
+cp .env.example .env
+# Edite .env com suas configurações
 
 # Criar banco de dados
 mysql -u root -e "CREATE DATABASE informa_igreja;"
@@ -58,6 +81,27 @@ chmod -R 755 storage/ logs/ public/assets/uploads/
 
 # Acessar
 # http://localhost/informa-igreja/public/admin
+```
+
+---
+
+## Configuração de Ambiente
+
+Copie `.env.example` para `.env` e configure:
+
+```env
+# Aplicação
+APP_NAME="Informa Igreja"
+APP_URL="http://localhost/informa-igreja/public"
+APP_ENV="development"
+APP_DEBUG="true"
+
+# Banco de Dados
+DB_HOST="127.0.0.1"
+DB_PORT="3306"
+DB_DATABASE="informa_igreja"
+DB_USERNAME="root"
+DB_PASSWORD=""
 ```
 
 ---
@@ -80,6 +124,8 @@ chmod -R 755 storage/ logs/ public/assets/uploads/
 | Painel Admin | `/public/admin` |
 | TV Player | `/public/tv` |
 | TV Kiosk | `/public/tv/kiosk` |
+| Apresentação | `/public/tv/presentation` |
+| Controle Remoto | `/public/admin/apresentacao/controle` |
 | API | `/api/` |
 | phpMyAdmin | `/phpmyadmin` |
 
@@ -90,17 +136,26 @@ chmod -R 755 storage/ logs/ public/assets/uploads/
 ```
 informa-igreja/
 ├── app/
-│   ├── Controllers/    # Controllers
-│   ├── Core/           # Framework MVC
-│   ├── Helpers/        # Utilitários
-│   ├── Services/       # Serviços
-│   └── Views/          # Templates
-├── config/             # Configurações
-├── database/           # Banco de dados
-├── docs/               # Documentação
-├── public/             # Arquivos públicos
-├── routes/             # Rotas
-└── tests/              # Testes
+│   ├── Controllers/        # Controllers web
+│   │   └── Api/            # Controllers da API REST
+│   ├── Core/               # Framework MVC
+│   ├── Helpers/            # Classes auxiliares
+│   ├── Services/           # Serviços de negócio
+│   ├── Views/              # Templates HTML
+│   │   ├── admin/          # Views do painel
+│   │   ├── tv/             # Player de TV
+│   │   └── layouts/        # Layouts base
+│   └── Routes/             # Definição de rotas
+├── config/                 # Configurações
+├── database/               # Banco de dados
+├── docs/                   # Documentação
+├── public/                 # Document Root
+│   └── assets/
+│       ├── css/            # Estilos
+│       ├── js/             # JavaScript
+│       └── uploads/        # Uploads de usuários
+├── storage/                # Armazenamento temporário
+└── tests/                  # Testes
 ```
 
 ---
@@ -109,6 +164,7 @@ informa-igreja/
 
 - [Tutorial do Usuário](docs/TUTORIAL_USUARIO.md)
 - [Manual Técnico](docs/MANUAL_TECNICO.md)
+- [Plano de Melhoria Holyrics](docs/PLANO_MELHORIA_HOLYRICS.md)
 
 ---
 
@@ -120,6 +176,25 @@ informa-igreja/
 - **Framework CSS:** Bootstrap 5.3
 - **Ícones:** FontAwesome 6.4
 - **Autoload:** Composer (PSR-4)
+- **PWA:** Progressive Web App (controle remoto)
+
+---
+
+## Segurança
+
+### Proteção de Credenciais
+
+- Arquivo `.env` não é versionado (está no `.gitignore`)
+- `config/database.php` é protegido pelo `.gitignore`
+- Credenciais nunca são commitadas no repositório
+
+### Boas Práticas
+
+- Senhas com hash (bcrypt)
+- Proteção CSRF em formulários
+- Sanitização de entradas
+- Prepared statements SQL
+- Upload de arquivos verificado
 
 ---
 
@@ -132,11 +207,13 @@ MIT License - Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 ## Suporte
 
 Em caso de problemas, consulte:
+
 1. [Tutorial do Usuário](docs/TUTORIAL_USUARIO.md)
 2. [Manual Técnico](docs/MANUAL_TECNICO.md)
-3. Seção de Dúvidas Frequentes no Tutorial
+3. [Plano de Melhoria Holyrics](docs/PLANO_MELHORIA_HOLYRICS.md)
 
 ---
 
-**Versão:** 1.0.0  
+**Versão:** 2.0.0  
+**Última atualização:** 14/07/2026  
 **Desenvolvido com ❤️ para igrejas**

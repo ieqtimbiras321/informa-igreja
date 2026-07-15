@@ -8,31 +8,39 @@
 1. [Introdução](#1-introdução)
 2. [Pré-requisitos](#2-pré-requisitos)
 3. [Instalação](#3-instalação)
-4. [Primeiro Acesso](#4-primeiro-acesso)
-5. [Painel Administrativo](#5-painel-administrativo)
-6. [Gerenciando Avisos](#6-gerenciando-avisos)
-7. [Gerenciando Eventos](#7-gerenciando-eventos)
-8. [Sistema de Slides](#8-sistema-de-slides)
-9. [Gerenciando Mídias](#9-gerenciando-mídias)
-10. [Versículos Bíblicos](#10-versículos-bíblicos)
-11. [Escalas e Ministérios](#11-escalas-e-ministérios)
-12. [Configurações da TV](#12-configurações-da-tv)
-13. [Dúvidas Frequentes](#13-dúvidas-frequentes)
+4. [Configuração](#4-configuração)
+5. [Primeiro Acesso](#5-primeiro-acesso)
+6. [Painel Administrativo](#6-painel-administrativo)
+7. [Gerenciando Avisos](#7-gerenciando-avisos)
+8. [Gerenciando Eventos](#8-gerenciando-eventos)
+9. [Sistema de Slides](#9-sistema-de-slides)
+10. [Gerenciando Mídias](#10-gerenciando-mídias)
+11. [Versículos Bíblicos](#11-versículos-bíblicos)
+12. [Módulo de Músicas](#12-módulo-de-músicas)
+13. [Temas Visuais](#13-temas-visuais)
+14. [Apresentação ao Vivo](#14-apresentação-ao-vivo)
+15. [Controle Remoto](#15-controle-remoto)
+16. [Visão do Palco](#16-visão-do-palco)
+17. [Escalas e Ministérios](#17-escalas-e-ministérios)
+18. [Configurações da TV](#18-configurações-da-tv)
+19. [Exibir na TV](#19-exibir-na-tv)
+20. [Dúvidas Frequentes](#20-dúvidas-frequentes)
 
 ---
 
 ## 1. Introdução
 
-O **Informa Igreja** é um sistema de comunicação digital projetado para igrejas. Ele permite exibir avisos, eventos, versículos, slides e muito mais em TVs, telões e monitores.
+O **Informa Igreja** é um sistema de comunicação digital projetado para igrejas. Ele permite exibir avisos, eventos, versículos, músicas e muito mais em TVs, telões e monitores.
 
 ### Funcionalidades Principais
 
 - **Avisos** - Comunique importantes à congregação
 - **Eventos** - Promova eventos da igreja
-- **Slides** - Crie apresentações automáticas para TVs
-- **Versículos** - Exiba versículos bíblicos diariamente
-- **Escalas** - Organize escalas de ministérios
-- **Notícias** - Publique notícias da igreja
+- **Músicas** - Cadastre letras com temas personalizados
+- **Bíblia** - Versículos em múltiplas versões
+- **Slides** - Apresentações com transições animadas
+- **Temas Visuais** - Cores, fontes, fundos personalizados
+- **Controle Remoto** - Controle via celular
 - **TV Player** - Exiba conteúdo em tempo real
 
 ---
@@ -64,7 +72,7 @@ Antes de instalar, certifique-se de ter:
 
 2. **Execute** o arquivo `install.bat` como administrador
 
-3. **Agude** a instalação finalizar
+3. **Aguarde** a instalação finalizar
 
 4. **Acesse** no navegador: `http://localhost/informa-igreja/public/admin`
 
@@ -76,24 +84,64 @@ Copie a pasta "informa-igreja" para:
 C:\xampp\htdocs\informa-igreja
 ```
 
-#### Passo 2: Criar banco de dados
+#### Passo 2: Configurar ambiente
+```bash
+# Copiar arquivo de configuração
+cp .env.example .env
+
+# Editar .env com suas configurações
+```
+
+#### Passo 3: Criar banco de dados
 1. Abra o phpMyAdmin: `http://localhost/phpmyadmin`
 2. Clique em "Nova"
 3. Digite o nome: `informa_igreja`
 4. Clique em "Criar"
 
-#### Passo 3: Importar schema
+#### Passo 4: Importar schema
 1. Selecione o banco `informa_igreja`
 2. Clique na aba "SQL"
 3. Cole o conteúdo do arquivo `database/schema.sql`
 4. Clique em "Executar"
 
-#### Passo 4: Importar dados iniciais
-1. Repita o passo 3 com o arquivo `database/seeds/seed.sql`
+#### Passo 5: Importar dados iniciais
+1. Repita o passo 4 com o arquivo `database/seeds/seed.sql`
 
 ---
 
-## 4. Primeiro Acesso
+## 4. Configuração
+
+### Arquivo de Ambiente (.env)
+
+Copie `.env.example` para `.env` e configure:
+
+```env
+# Aplicação
+APP_NAME="Sua Igreja"
+APP_URL="http://localhost/informa-igreja/public"
+APP_ENV="development"
+APP_DEBUG="true"
+
+# Banco de Dados
+DB_HOST="127.0.0.1"
+DB_PORT="3306"
+DB_DATABASE="informa_igreja"
+DB_USERNAME="root"
+DB_PASSWORD="sua_senha"
+```
+
+### Configurações Importantes
+
+| Configuração | Descrição | Padrão |
+|--------------|-----------|--------|
+| APP_URL | URL base do sistema | http://localhost/informa-igreja/public |
+| APP_DEBUG | Modo de depuração | true |
+| DB_HOST | Host do banco | 127.0.0.1 |
+| DB_DATABASE | Nome do banco | informa_igreja |
+
+---
+
+## 5. Primeiro Acesso
 
 ### Login do Administrador
 
@@ -114,7 +162,7 @@ C:\xampp\htdocs\informa-igreja
 
 ---
 
-## 5. Painel Administrativo
+## 6. Painel Administrativo
 
 ### Dashboard
 
@@ -134,17 +182,22 @@ Ao fazer login, você verá o Dashboard com:
 | ⛪ | Cultos | Gerenciar cultos |
 | 🖥️ | Slides | Criar slides |
 | 📋 | Playlists | Organizar playlists |
+| 🎵 | Músicas | Cadastro de músicas |
+| 🎨 | Temas | Temas visuais |
 | 📁 | Mídias | Biblioteca de arquivos |
 | 📖 | Versículos | Versículos bíblicos |
+| 🎬 | Apresentação | Controle ao vivo |
 | 📝 | Escalas | Escalas de ministérios |
 | 👥 | Ministérios | Gerenciar ministérios |
 | 📰 | Notícias | Publicar notícias |
+| 📜 | Histórico | Histórico de apresentações |
+| 📊 | Relatórios | Estatísticas |
 | ⚙️ | Configurações | Configurar sistema |
 | 👤 | Usuários | Gerenciar usuários |
 
 ---
 
-## 6. Gerenciando Avisos
+## 7. Gerenciando Avisos
 
 ### Criar um Aviso
 
@@ -172,7 +225,7 @@ Ao fazer login, você verá o Dashboard com:
 
 ---
 
-## 7. Gerenciando Eventos
+## 8. Gerenciando Eventos
 
 ### Criar um Evento
 
@@ -196,7 +249,7 @@ Ao fazer login, você verá o Dashboard com:
 
 ---
 
-## 8. Sistema de Slides
+## 9. Sistema de Slides
 
 ### Criar um Slide
 
@@ -230,7 +283,7 @@ No formulário do slide, configure:
 
 ---
 
-## 9. Gerenciando Mídias
+## 10. Gerenciando Mídias
 
 ### Enviar Arquivos
 
@@ -253,7 +306,7 @@ No formulário do slide, configure:
 
 ---
 
-## 10. Versículos Bíblicos
+## 11. Versículos Bíblicos
 
 ### Adicionar Versículo
 
@@ -274,7 +327,159 @@ O sistema seleciona automaticamente um versículo aleatório para exibir na TV.
 
 ---
 
-## 11. Escalas e Ministérios
+## 12. Módulo de Músicas
+
+### Cadastro de Músicas
+
+1. Clique em **Músicas** no menu
+2. Clique em **"Nova Música"**
+3. Preencha:
+   - **Título** (obrigatório)
+   - **Artista**
+   - **Álbum**
+   - **Tonalidade** (ex: C, G, Am)
+   - **BPM** (batidas por minuto)
+   - **Grupo** (louvor, adoração, etc.)
+   - **Letra** (obrigatório)
+   - **Cifra** (opcional)
+   - **Tema visual** (opcional)
+4. Clique em **"Salvar"**
+
+### Formato da Letra
+
+Use o formato padrão com estrofes separadas por linha em branco:
+
+```
+[Refrão]
+Jesus é o amor
+Que nunca vai acabar
+
+[Estrofe 1]
+No início era o Verbo
+E o Verbo estava com Deus
+```
+
+### Busca de Músicas
+
+1. Use a barra de busca para encontrar músicas
+2. Filtre por grupo ou artista
+3. Clique em uma música para editar ou apresentar
+
+### Favoritos
+
+1. Clique na estrela ao lado da música
+2. Acesse rapidamente suas músicas favoritas
+
+---
+
+## 13. Temas Visuais
+
+### Criar um Tema
+
+1. Clique em **Temas** no menu
+2. Clique em **"Novo Tema"**
+3. Configure:
+   - **Nome** do tema
+   - **Cor de fundo** (hexadecimal ou nome)
+   - **Cor do texto**
+   - **Cor do título**
+   - **Fonte** (Arial, Verdana, etc.)
+   - **Tamanho do título** (px)
+   - **Tamanho do texto** (px)
+   - **Imagem de fundo** (opcional)
+   - **Vídeo de fundo** (opcional)
+   - **Animação de entrada** (fade, slide, zoom)
+   - **Alinhamento** (horizontal e vertical)
+4. Clique em **"Salvar"**
+
+### Aplicar Tema
+
+1. Ao criar/editar uma música, selecione o tema
+2. O tema será aplicado automaticamente na apresentação
+
+### Pré-visualização
+
+1. Na lista de temas, clique em **"Preview"**
+2. Veja como o tema ficará na tela
+
+---
+
+## 14. Apresentação ao Vivo
+
+### Acessar a Apresentação
+
+1. Acesse: `http://localhost/informa-igreja/public/tv/presentation`
+2. Ou clique em **"Apresentação"** no menu
+
+### Controles de Teclado
+
+| Tecla | Ação |
+|-------|------|
+| → ou Espaço | Próximo slide |
+| ← | Slide anterior |
+| F1 | Mostrar/ocultar controles |
+| F2 | Mostrar/ocultar visão do palco |
+| Escape | Tela cheia |
+
+### Iniciar Apresentação
+
+1. Selecione uma playlist
+2. Clique em **"Play"** ou pressione Espaço
+3. Navegue com as setas do teclado
+
+### Trocar Tema em Tempo Real
+
+1. Pressione F1 para mostrar controles
+2. Selecione um novo tema
+3. A mudança é instantânea
+
+---
+
+## 15. Controle Remoto
+
+### Acessar o Controle
+
+1. Acesse: `http://localhost/informa-igreja/public/admin/apresentacao/controle`
+2. Use o navegador do celular
+
+### Funcionalidades
+
+- **Play/Pause** - Iniciar ou pausar apresentação
+- **Próximo/Anterior** - Navegar entre slides
+- **Selecionar Playlist** - Trocar de playlist
+- **Buscar Versículo** - Exibir versículo na tela
+- **Trocar Tema** - Alterar tema visual
+
+### Conexão
+
+O controle remoto se conecta via WebSocket para atualizações em tempo real.
+
+---
+
+## 16. Visão do Palco
+
+### O que é
+
+A Visão do Palco é um monitor de retorno para o palco, mostrando:
+
+- Próxima música ou versículo
+- Cronômetro
+- Notas do operador
+
+### Acessar
+
+1. Na apresentação, pressione F2
+2. Ou acesse: `http://localhost/informa-igreja/public/tv/stage-view`
+
+### Configurar
+
+1. Use um segundo monitor ou tablet
+2. Posicione a janela no palco
+3. Configure as informações exibidas
+
+---
+
+## 17. Escalas e Ministérios
 
 ### Criar Ministério
 
@@ -300,7 +505,7 @@ O sistema seleciona automaticamente um versículo aleatório para exibir na TV.
 
 ---
 
-## 12. Configurações da TV
+## 18. Configurações da TV
 
 ### Acessar Configurações
 
@@ -324,7 +529,7 @@ O sistema seleciona automaticamente um versículo aleatório para exibir na TV.
 
 ---
 
-## 13. Exibir na TV
+## 19. Exibir na TV
 
 ### Player Normal
 
@@ -348,9 +553,19 @@ chrome --kiosk http://localhost/informa-igreja/public/tv/kiosk
 --kiosk --app=http://localhost/informa-igreja/public/tv/kiosk
 ```
 
+### Apresentação Completa
+
+Acesse: `http://localhost/informa-igreja/public/tv/presentation`
+
+Esta é a tela de apresentação completa com:
+- Transições animadas
+- Fundos personalizados
+- Controle remoto
+- Visão do palco
+
 ---
 
-## 13. Dúvidas Frequentes
+## 20. Dúvidas Frequentes
 
 ### O sistema não abre no navegador
 
@@ -358,6 +573,7 @@ chrome --kiosk http://localhost/informa-igreja/public/tv/kiosk
 1. O XAMPP está rodando? (Apache e MySQL verde no painel)
 2. A URL está correta?
 3. O banco de dados foi criado?
+4. O arquivo `.env` está configurado?
 
 ### Os slides não aparecem na TV
 
@@ -368,7 +584,7 @@ chrome --kiosk http://localhost/informa-igreja/public/tv/kiosk
 
 ### Erro de "Banco não encontrado"
 
-**Solucão:**
+**Solução:**
 1. Abra o phpMyAdmin
 2. Crie o banco `informa_igreja`
 3. Execute o schema.sql
@@ -389,6 +605,26 @@ chrome --kiosk http://localhost/informa-igreja/public/tv/kiosk
 5. Selecione o grupo de permissão
 6. Salve
 
+### Como cadastrar músicas
+
+1. Vá em **Músicas**
+2. Clique em **"Nova Música"**
+3. Preencha título, artista e letra
+4. Salve
+
+### Como usar o controle remoto
+
+1. Acesse `/admin/apresentacao/controle` no celular
+2. Certifique-se de estar na mesma rede
+3. Use os controles para navegar
+
+### Como criar um tema visual
+
+1. Vá em **Temas**
+2. Clique em **"Novo Tema"**
+3. Configure cores, fonte e fundo
+4. Salve e aplique em uma música
+
 ---
 
 ## Suporte
@@ -401,5 +637,5 @@ Em caso de problemas:
 
 ---
 
-**Versão do Tutorial:** 1.0.0  
-**Última atualização:** 30/06/2026
+**Versão do Tutorial:** 2.0.0  
+**Última atualização:** 14/07/2026
